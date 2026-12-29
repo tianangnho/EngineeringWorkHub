@@ -1,0 +1,11 @@
+name: achievements
+description: Suggest achievements and identify missing evidence
+inputs: {}
+tools:
+  - list_tasks
+permissions:
+  write: false
+prompt: |
+  Identify possible achievements only from tasks marked done.
+  Separate supported accomplishments from missing measurable impact evidence.
+  Tasks: {{list_tasks}}

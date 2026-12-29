@@ -1,0 +1,11 @@
+name: weekly_report
+description: Draft English weekly report from task records
+inputs: {}
+tools:
+  - list_tasks
+permissions:
+  write: false
+prompt: |
+  Draft a professional English weekly report. Only label tasks completed if status is done.
+  Completion dates may be missing; flag that uncertainty. Do not invent outcomes.
+  Tasks: {{list_tasks}}

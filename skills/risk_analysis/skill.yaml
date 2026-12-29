@@ -1,0 +1,12 @@
+name: risk_analysis
+description: Analyze technical risks and mitigations for a task
+inputs:
+  task_id: string
+tools:
+  - read_task
+permissions:
+  write: false
+prompt: |
+  Analyze technical risks, dependencies, mitigations and missing evidence.
+  Task: {{read_task}}
+  Earlier workflow result (if any): {{previous_result}}

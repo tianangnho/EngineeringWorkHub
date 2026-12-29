@@ -1,0 +1,12 @@
+name: project_summary
+description: Summarize project progress, blockers and next actions
+inputs:
+  project: string
+tools:
+  - read_project
+permissions:
+  write: false
+prompt: |
+  Write a concise project status update. Distinguish done from planned.
+  Project: {{project}}
+  Tasks: {{read_project}}

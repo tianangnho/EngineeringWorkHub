@@ -1,0 +1,10 @@
+name: prioritize
+description: Suggest top three priorities from open tasks
+inputs: {}
+tools:
+  - list_tasks
+permissions:
+  write: false
+prompt: |
+  Recommend up to three actionable priorities, excluding done and blocked items.
+  Explain rationale using only these tasks: {{list_tasks}}
