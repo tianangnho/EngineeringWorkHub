@@ -1,0 +1,7 @@
+{
+  "model": "qwen2.5:3b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "timeout_seconds": 120,
+  "max_tasks": 100,
+  "max_chars_per_task": 1500
+}

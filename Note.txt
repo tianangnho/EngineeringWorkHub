@@ -1,0 +1,50 @@
+Cách sử dụng
+
+Bước 1: Giải nén file ZIP.
+
+Bước 2: Mở PowerShell trong thư mục Engineering-Work-Hub-V1.
+
+Bước 3: Khởi tạo hệ thống:
+
+.\work.ps1 init
+ 
+
+Bước 4: Thêm công việc đầu tiên:
+
+.\work.ps1 add `
+  --title "Implement E2E Testing" `
+  --project "MBS-to-CMake" `
+  --priority P1
+
+Bước 5: Tạo kế hoạch hôm nay:
+
+.\work.ps1 today
+
+Bước 6: Cập nhật Dashboard:
+
+.\work.ps1 dashboard
+
+Bước 7: Mở Obsidian, chọn Open folder as vault và trỏ đến thư mục vừa giải nén.
+
+✅ Những chức năng đã có
+Tạo, cập nhật và liệt kê task.
+Theo dõi trạng thái và độ ưu tiên.
+Đề xuất tối đa 3 công việc cần tập trung dựa trên quy tắc.
+Tạo Daily Plan.
+Tạo Weekly/Monthly Report.
+Tạo Dashboard Markdown.
+Kiểm tra tính hợp lệ của dữ liệu.
+
+Bộ CLI đã vượt qua bài kiểm thử vòng đời cơ bản.
+
+🔜 V2: AI Integration
+
+V1 chưa tích hợp Ollama. Đây là nền tảng để phát triển Python AI Agent trong V2:
+
+Phân loại task bằng AI.
+Phân tích mức độ ưu tiên.
+Tự động chia nhỏ công việc.
+Tổng hợp báo cáo bằng tiếng Anh.
+Trích xuất achievements.
+
+Khuyến nghị: Hãy bắt đầu bằng cách nhập khoảng 5 đến 10 công việc thực tế vào V1. Sau đó chúng ta có thể thiết kế AI Agent dựa trên chính cấu trúc dữ liệu này.
