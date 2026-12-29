@@ -8,7 +8,7 @@ A local-first personal engineering work management system for a Windows user. Ma
 - Device: **Windows** (choice 2A).
 - Automation: **High automation with AI** (choice 3C).
 - AI integration: **Separate Python Agent** (choice B), rather than only an Obsidian plugin.
-- Ollama and Qwen are already installed on the user's computer. Exact model tag not provided; configure in `ai_config.json`.
+- Ollama and Qwen are already installed on the user's computer. Exact model tag not provided; configure in `11_agents/common/ai_config.json`.
 - The user wants extensible tasks without adding new `if/elif` branches for every skill.
 - The user requests source for **V3.1** and a Markdown record of requirements and software development history.
 
@@ -43,10 +43,10 @@ A local-first personal engineering work management system for a Windows user. Ma
 - V2.1 history and backup: `11-AI-History/`.
 - Skill: `skills/<name>/skill.yaml`, with `name`, `description`, `inputs`, `tools`, `prompt`, `permissions`.
 - Workflow: `workflows/<name>.yaml`, with ordered `steps`.
-- CLI: `work.ps1`, `ai.ps1`, `ai21.ps1`, `agent31.ps1`.
+- CLI: `work.ps1`, `11_agents/agent.ps1` (versions v2, v2_1, v3_1; default set by `CURRENT_VERSION` in `agent.py`).
 
 ## 6. Acceptance scenarios
-1. `agent31.ps1 skills` lists skills without calling Ollama.
+1. `agent.ps1 skills` lists skills without calling Ollama.
 2. Add a valid `skills/new_skill/skill.yaml` using existing tools; it appears in `skills` without changing Python.
 3. Invalid or unregistered tool causes validation failure.
 4. `run breakdown --task-id TASK-001` reads task and writes only an AI draft.

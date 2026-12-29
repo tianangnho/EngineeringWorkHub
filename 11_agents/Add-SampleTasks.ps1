@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = "Stop"
 
-Set-Location $PSScriptRoot
+Set-Location (Split-Path -Parent $PSScriptRoot)  # vault root, where work.ps1 lives
 
 # Initialize vault
 & .\work.ps1 init

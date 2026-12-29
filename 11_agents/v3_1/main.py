@@ -5,11 +5,14 @@ import json
 import re
 import sys
 from pathlib import Path
+HERE=Path(__file__).resolve().parent  # this version's folder
+AGENTS=HERE.parent  # 11_agents (shared code in AGENTS/common)
+ROOT=AGENTS.parent  # vault root (work_agent.py, skills/, 03-Tasks/ ...)
+sys.path[:0]=[str(ROOT),str(AGENTS/'common')]
 import yaml
 import work_agent as work
 from ollama_client import chat
 
-ROOT=Path(__file__).resolve().parent
 SKILLS=ROOT/'skills'
 WORKFLOWS=ROOT/'workflows'
 ID_RE=re.compile(r'^TASK-\d{3,}$')
@@ -70,7 +73,7 @@ def render(template,context):
     return result
 
 def config():
-    c=json.loads((ROOT/'ai_config.json').read_text(encoding='utf-8'))
+    c=json.loads((AGENTS/'common'/'ai_config.json').read_text(encoding='utf-8'))
     return c
 
 def run_skill(name,args,skills=None,previous_result=''):

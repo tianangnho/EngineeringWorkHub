@@ -59,28 +59,28 @@ Core plugins: enable Templates (template folder `08-Templates`), Daily notes if 
 
 ## AI setup (V2)
 - Ollama must be running locally at `http://127.0.0.1:11434`.
-- Run `ollama list` to find your installed model name. Edit `ai_config.json` -> `model` to **exactly** that name (e.g. `qwen2.5:3b`, `qwen2.5:7b`, `qwen3:4b`). The default is `qwen2.5:3b`; the model is not bundled.
-- Up to `max_tasks` tasks are included in AI requests; each note excerpt is capped by `max_chars_per_task`. Adjust these in `ai_config.json` if needed.
+- Run `ollama list` to find your installed model name. Edit `11_agents/common/ai_config.json` -> `model` to **exactly** that name (e.g. `qwen2.5:3b`, `qwen2.5:7b`, `qwen3:4b`). The default is `qwen2.5:3b`; the model is not bundled.
+- Up to `max_tasks` tasks are included in AI requests; each note excerpt is capped by `max_chars_per_task`. Adjust these in `11_agents/common/ai_config.json` if needed.
 
 ## AI drafts (V2)
 ```powershell
-.\ai.ps1 classify --title "Investigate CC-RX linker options" --details "Compare original and generated command lines"
-.\ai.ps1 breakdown TASK-001
-.\ai.ps1 prioritize
-.\ai.ps1 report weekly
-.\ai.ps1 report weekly --week 2027-01-04
-.\ai.ps1 achievements
+.\11_agents\agent.ps1 --version v2 classify --title "Investigate CC-RX linker options" --details "Compare original and generated command lines"
+.\11_agents\agent.ps1 --version v2 breakdown TASK-001
+.\11_agents\agent.ps1 --version v2 prioritize
+.\11_agents\agent.ps1 --version v2 report weekly
+.\11_agents\agent.ps1 --version v2 report weekly --week 2027-01-04
+.\11_agents\agent.ps1 --version v2 achievements
 ```
 AI results print to the console and save to `10-AI-Drafts/`. They **never** overwrite tasks, deadlines, dashboards or official reports. Review AI drafts before copying anything into the vault.
 
 ## Review and apply breakdown drafts (V2.1)
 ```powershell
-.\ai.ps1 breakdown TASK-001
-.\ai21.ps1 pending
-.\ai21.ps1 preview TASK-001
-.\ai21.ps1 apply TASK-001
-.\ai21.ps1 history
-.\ai21.ps1 project "MBS-to-CMake"
+.\11_agents\agent.ps1 --version v2 breakdown TASK-001
+.\11_agents\agent.ps1 --version v2_1 pending
+.\11_agents\agent.ps1 --version v2_1 preview TASK-001
+.\11_agents\agent.ps1 --version v2_1 apply TASK-001
+.\11_agents\agent.ps1 --version v2_1 history
+.\11_agents\agent.ps1 --version v2_1 project "MBS-to-CMake"
 ```
 - `breakdown` saves a linked draft, logs generation in `11-AI-History/events.jsonl`, and appends an AI activity entry to `02-Projects/<project>/Activity-Log.md`.
 - `preview` shows the newest unapplied breakdown draft for the task.
@@ -90,24 +90,24 @@ AI results print to the console and save to `10-AI-Drafts/`. They **never** over
 - Existing unlinked V2 drafts lack task metadata and cannot be applied automatically. Rerun `breakdown TASK-ID` to generate a linked draft.
 
 ### Rollback (V2.1)
-For an applied change, inspect `ai21.ps1 history` to locate its `backup` path. Restore the backup manually after reviewing any later changes; restoring an old backup overwrites subsequent edits. Audit history is append-only; there is no automatic rollback command.
+For an applied change, inspect `agent.ps1 --version v2_1 history` to locate its `backup` path. Restore the backup manually after reviewing any later changes; restoring an old backup overwrites subsequent edits. Audit history is append-only; there is no automatic rollback command.
 
 ## Agent (V3.1)
 
 ### Installation on Windows
 1. Back up your existing Obsidian Vault.
-2. Extract ZIP to a **new** folder. To upgrade an existing Vault, copy only `agent_v3.py`, `agent31.ps1`, `requirements.txt`, `skills/`, `workflows/` and this README into it. Keep your current `ai_config.json`, tasks, reports and notes. The V2 `ollama_client.py` and V1 `work_agent.py` must remain in the Vault root.
+2. Extract ZIP to a **new** folder. To upgrade an existing Vault, copy only the `11_agents/v3_1/` folder, `requirements.txt`, `skills/`, `workflows/` and this README into it, then set `CURRENT_VERSION = 'v3_1'` in `11_agents/agent.py`. Keep your current `11_agents/common/ai_config.json`, tasks, reports and notes. `11_agents/common/` and V1 `work_agent.py` must remain in place.
 3. From the Vault root in PowerShell:
 ```powershell
 py -3 -m pip install -r requirements.txt
 ollama list
-.\agent31.ps1 skills
-.\agent31.ps1 run breakdown --task-id TASK-001
-.\agent31.ps1 ask "Analyze risks of TASK-001"
-.\agent31.ps1 workflow task_review --task-id TASK-001
-.\agent31.ps1 run project_summary --project "MBS-to-CMake"
+.\11_agents\agent.ps1 skills
+.\11_agents\agent.ps1 run breakdown --task-id TASK-001
+.\11_agents\agent.ps1 ask "Analyze risks of TASK-001"
+.\11_agents\agent.ps1 workflow task_review --task-id TASK-001
+.\11_agents\agent.ps1 run project_summary --project "MBS-to-CMake"
 ```
-4. If your model is not `qwen2.5:3b`, set the exact installed model name in `ai_config.json`. Ollama must be running locally on port 11434.
+4. If your model is not `qwen2.5:3b`, set the exact installed model name in `11_agents/common/ai_config.json`. Ollama must be running locally on port 11434.
 
 ### Add a skill without changing Python
 Create `skills/my_skill/skill.yaml` with `name: my_skill`, `description`, `inputs`, `tools`, `permissions: {write: false}`, and `prompt`. Use placeholders `{{read_task}}`, `{{read_project}}`, `{{list_tasks}}`, `{{previous_result}}`, or input names. Only registered tools are allowed.
@@ -118,9 +118,10 @@ Create `workflows/my_flow.yaml` with `name: my_flow` and `steps: [{skill: breakd
 ## Upgrading an existing vault
 1. **Back up** your existing Vault first.
 2. Extract the new ZIP to a **separate** folder and copy only the files listed for your upgrade into the Vault root. Keep existing `ai_config.json`, `03-Tasks`, projects, notes and reports.
-   - To V2.1: `ai_agent.py` (replaces the V2 version), `ai_v21.py`, `ai21.ps1`, `V2.1-README.md`. `ollama_client.py`, `work_agent.py` and `ai.ps1` stay unchanged.
-   - To V3.1: `agent_v3.py`, `agent31.ps1`, `requirements.txt`, `skills/`, `workflows/`, `README.md`.
-3. From PowerShell in the Vault root run `ollama list` and confirm the model name in `ai_config.json`.
+   - To V2.1: the `11_agents/v2_1/` and `11_agents/v2/` folders, `V2.1-README.md`. `11_agents/common/`, `agent.py`, `agent.ps1` and `work_agent.py` stay unchanged.
+   - To V3.1: the `11_agents/v3_1/` folder, `requirements.txt`, `skills/`, `workflows/`, `README.md`; set `CURRENT_VERSION` in `11_agents/agent.py`.
+   - Each version is a self-contained folder (`v2`, `v2_1`, `v3_1`). To retire an old version, delete its folder by hand; `.\11_agents\agent.ps1 --list-versions` shows what is installed.
+3. From PowerShell in the Vault root run `ollama list` and confirm the model name in `11_agents/common/ai_config.json`.
 
 ## Safety and privacy
 - Data stays in the local vault. V1 makes no network calls.
@@ -130,7 +131,7 @@ Create `workflows/my_flow.yaml` with `name: my_flow` and `steps: [{skill: breakd
 - Task contents and notes are sent to your local Ollama process. Follow your employer's policy on sensitive work information and local AI use.
 - AI output is a draft. The installed model may produce incorrect suggestions; confirm all dates, completion claims and impact metrics.
 - AI cannot infer missing business impact. The achievement command asks for evidence gaps instead of invented results.
-- No V2/V2.1/V3.1 command changes task status, priority or deadline, except the explicitly approved `ai21.ps1 apply`.
+- No V2/V2.1/V3.1 command changes task status, priority or deadline, except the explicitly approved `agent.ps1 --version v2_1 apply`.
 - No automatic task creation from AI responses, no automatic write-back and no scheduler.
 - YAML files are parsed with `yaml.safe_load`; no dynamic Python imports or arbitrary shell execution. The V3.1 tool registry contains only read tools, and skill YAML cannot grant write access.
 - Frontmatter uses a deliberately small YAML subset. Edit fields as plain single-line values; avoid colons followed by spaces or multiline metadata. Notes below frontmatter are preserved by `update`.

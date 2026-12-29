@@ -4,10 +4,15 @@ import datetime as dt
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
+HERE=Path(__file__).resolve().parent  # this version's folder
+AGENTS=HERE.parent  # 11_agents (shared code in AGENTS/common)
+ROOT=AGENTS.parent  # vault root (work_agent.py, skills/, 03-Tasks/ ...)
+sys.path[:0]=[str(ROOT),str(AGENTS/'common')]
 import work_agent as work
 
-ROOT=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parent
 DRAFTS=ROOT/'10-AI-Drafts'
 LOG=ROOT/'11-AI-History/events.jsonl'
 BACKUPS=ROOT/'11-AI-History/backups'
@@ -41,7 +46,7 @@ def find(id):
     applied={e.get('draft') for e in events() if e.get('action')=='apply'}
     for p,m,text in drafts():
         if m.get('task_id')==id and p.name not in applied:return p,m,text
-    raise ValueError('No unapplied linked AI draft for '+id+'. Run ai.ps1 breakdown '+id)
+    raise ValueError('No unapplied linked AI draft for '+id+'. Run agent.ps1 --version v2 breakdown '+id)
 
 def suggestion(text):
     return text.split('<!-- AI-META',1)[0].split('> AI-generated suggestion. Verify before using.',1)[-1].strip()
